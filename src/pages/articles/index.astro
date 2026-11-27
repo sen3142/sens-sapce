@@ -1,0 +1,58 @@
+
+---
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('posts', ({ data }) =>
+  data.category === 'Articles'
+);
+
+articles.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<html lang="en">
+  <head>
+    <title>Articles | Sen's Space</title>
+    <meta name="description" content="Articles and personal thoughts." />
+  </head>
+  <body>
+    <main>
+      <a href="/">< Home</a>
+      <h1>Articles</h1>
+      <p>Ideas, experiences, and thoughts.</p>
+
+      {articles.map((article) => (
+        <article>
+          <p>{article.data.pubDate.toDateString()}</p>
+          <h2>
+            <a href={`/articles/${article.id}/`}>
+              {article.data.title}
+            </a>
+          </h2>
+          <p>{article.data.description}</p>
+        </article>
+      ))}
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    background: #f8f8f6;
+    color: #202a35;
+    font-family: Arial, sans-serif;
+    padding: 50px 24px;
+  }
+  main {
+    max-width: 800px;
+    margin: auto;
+  }
+  article {
+    border-bottom: 1px solid #ddd;
+    padding: 25px 0;
+  }
+  a {
+    color: #8b6946;
+  }
+</style>

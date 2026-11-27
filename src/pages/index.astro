@@ -1,0 +1,263 @@
+
+---
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "Notes", href: "/notes/" },
+  { name: "Articles", href: "/articles/" },
+  { name: "Projects", href: "/projects/" },
+  { name: "About", href: "/about/" },
+];
+
+const interests = [
+  {
+    title: "Engineering",
+    desc: "Mechanical design, robotics, and mechanisms.",
+  },
+  {
+    title: "Mathematics",
+    desc: "Mathematical learning, problems, and exploration.",
+  },
+  {
+    title: "Technology",
+    desc: "Programming, control systems, and open source.",
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sen's Space</title>
+    <meta
+      name="description"
+      content="A personal space for knowledge, ideas, and projects."
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" href="/">SEN<span>.</span></a>
+
+      <nav>
+        {navItems.map((item) => (
+          <a href={item.href}>{item.name}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">PERSONAL KNOWLEDGE SPACE</p>
+
+        <h1>
+          Explore.<br />
+          Think.<br />
+          <span>Create.</span>
+        </h1>
+
+        <p class="intro">
+          An independent space for documenting knowledge,
+          exploring ideas, and sharing projects.
+        </p>
+
+        <a class="explore" href="/articles/">
+          Explore My Work
+        </a>
+      </section>
+
+      <section class="interests">
+        <p class="eyebrow">WHAT I'M INTERESTED IN</p>
+        <h2>Areas of Exploration</h2>
+
+        <div class="grid">
+          {interests.map((item, index) => (
+            <article class="interest-card">
+              <span>0{index + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="latest">
+        <p class="eyebrow">LATEST WRITING</p>
+        <h2>Recent Articles</h2>
+        <a href="/articles/">View All Articles</a>
+      </section>
+
+      <footer>
+        <span>© 2026 SEN'S SPACE</span>
+        <span>Built with curiosity.</span>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #f8f8f6;
+    color: #202a35;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    color: #202a35;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  .logo span,
+  .hero h1 span {
+    color: #a17b54;
+  }
+
+  nav {
+    display: flex;
+    gap: 27px;
+  }
+
+  nav a {
+    color: #59636c;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  nav a:hover {
+    color: #a17b54;
+  }
+
+  main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 65px 30px 20px;
+  }
+
+  .hero {
+    padding: 45px 0 100px;
+  }
+
+  .eyebrow {
+    color: #a17b54;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    margin: 30px 0;
+  }
+
+  .intro {
+    color: #68727b;
+    line-height: 2;
+    max-width: 440px;
+    font-size: 16px;
+  }
+
+  .explore {
+    display: inline-block;
+    margin-top: 25px;
+    color: white;
+    background: #263748;
+    padding: 14px 23px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .interests,
+  .latest {
+    padding: 35px 0 70px;
+  }
+
+  .interests h2,
+  .latest h2 {
+    font-size: 30px;
+    margin-bottom: 35px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .interest-card {
+    padding: 25px;
+    border: 1px solid #e5e3df;
+    min-height: 175px;
+  }
+
+  .interest-card span {
+    color: #a17b54;
+    font-size: 12px;
+  }
+
+  .interest-card h3 {
+    margin-top: 25px;
+    font-size: 19px;
+  }
+
+  .interest-card p {
+    color: #77818a;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .latest a {
+    color: #8b6946;
+  }
+
+  footer {
+    border-top: 1px solid #e5e3df;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #899198;
+    font-size: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .header {
+      align-items: flex-start;
+      gap: 20px;
+      flex-direction: column;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    main {
+      padding-top: 30px;
+    }
+
+    .hero h1 {
+      letter-spacing: -3px;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
