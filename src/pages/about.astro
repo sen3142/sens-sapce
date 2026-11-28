@@ -1,10 +1,88 @@
-<html lang="en">
-<head>
-  <title>About | Sen's Space</title>
-</head>
-<body>
-  <a href="/">Home</a>
-  <h1>About Me</h1>
-  <p>Welcome to my personal space.</p>
-</body>
-</html>
+---
+import Layout from "../layouts/Layout.astro";
+
+const sections = [
+  {
+    number: "01",
+    title: "Notes & ideas",
+    description: "Short references, observations, and questions while they are still taking shape.",
+    href: "/notes/",
+    label: "Browse notes",
+  },
+  {
+    number: "02",
+    title: "Articles",
+    description: "Longer thoughts and explanations developed beyond the first draft.",
+    href: "/articles/",
+    label: "Read articles",
+  },
+  {
+    number: "03",
+    title: "Open-source projects",
+    description: "Things I build and am ready to share, with links to the source and the choices behind it.",
+    href: "/projects/",
+    label: "See projects",
+  },
+];
+---
+
+<Layout
+  title="About"
+  description="About Sen's Space, a personal notebook for notes, ideas, articles, and open-source projects."
+  activeNav="about"
+>
+  <header class="page-heading">
+    <p class="eyebrow">ABOUT THIS SPACE</p>
+    <h1>A notebook for learning as I go.</h1>
+    <p>
+      I'm Sen. This site is where I keep useful notes, follow ideas further,
+      publish longer writing, and share projects when they are ready.
+    </p>
+  </header>
+
+  <section class="about-section" aria-labelledby="about-format">
+    <div class="section-intro">
+      <p class="eyebrow">THREE WAYS TO EXPLORE</p>
+      <h2 id="about-format">A thought can take different forms.</h2>
+    </div>
+    <div class="format-grid">
+      {sections.map((section) => (
+        <a class="format-card" href={section.href}>
+          <span class="format-number">{section.number}</span>
+          <h3>{section.title}</h3>
+          <p>{section.description}</p>
+          <span class="format-link">{section.label} <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-note" aria-labelledby="about-note-heading">
+    <p class="eyebrow">A LIVING ARCHIVE</p>
+    <h2 id="about-note-heading">Written as I learn. Shared when useful.</h2>
+    <p>
+      Some entries will be concise reminders; others will grow into essays or project write-ups.
+      The aim is to make the thinking and the work easier to return to.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .page-heading h1 { max-width: 790px; }
+  .about-section { margin-top: clamp(4rem, 8vw, 6rem); }
+  .section-intro { margin-bottom: 1.5rem; }
+  .section-intro .eyebrow { margin-bottom: 0.45rem; }
+  .section-intro h2 { max-width: 700px; margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.55rem); font-weight: 500; letter-spacing: -0.04em; }
+  .format-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
+  .format-card { display: flex; min-height: 15rem; flex-direction: column; padding: 1.35rem 1.45rem; border: 1px solid var(--line); border-radius: 0.55rem; background: rgba(255, 254, 250, 0.62); color: var(--ink); text-decoration: none; transition: transform 150ms ease, border-color 150ms ease; }
+  .format-card:hover { transform: translateY(-2px); border-color: #cdb79e; }
+  .format-number { color: var(--accent); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; }
+  .format-card h3 { margin: 1.4rem 0 0.45rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+  .format-card p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.7; }
+  .format-link { display: inline-flex; gap: 0.4rem; margin-top: auto; padding-top: 1.2rem; color: var(--accent); font-size: 0.78rem; font-weight: 650; }
+  .about-note { margin-top: clamp(3rem, 7vw, 5rem); padding: clamp(1.4rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 0.65rem; background: linear-gradient(140deg, rgba(239, 228, 216, 0.55), rgba(255, 254, 250, 0.72)); }
+  .about-note .eyebrow { margin-bottom: 0.55rem; }
+  .about-note h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 500; letter-spacing: -0.035em; }
+  .about-note > p:last-child { max-width: 680px; margin: 0.7rem 0 0; color: var(--muted); line-height: 1.75; }
+  @media (max-width: 760px) { .format-grid { grid-template-columns: 1fr; } .format-card { min-height: 12rem; } }
+</style>

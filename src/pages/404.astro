@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page not found" description="This page could not be found.">
+  <section class="not-found">
+    <p class="eyebrow">404 · OFF THE PAGE</p>
+    <h1>This page hasn't been written yet.</h1>
+    <p>The link may have moved, or this note may still be in draft.</p>
+    <div class="not-found-actions">
+      <a class="button" href="/">Back to the home page</a>
+      <a class="button button-secondary" href="/notes/">Browse notes</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found { max-width: 700px; padding: clamp(3rem, 10vw, 7rem) 0; }
+  .not-found h1 { margin: 0; font-family: var(--font-display); font-size: clamp(2.7rem, 7vw, 5rem); font-weight: 500; letter-spacing: -0.06em; line-height: 1.04; }
+  .not-found > p:not(.eyebrow) { max-width: 480px; margin: 1rem 0 0; color: var(--muted); line-height: 1.75; }
+  .not-found-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+  @media (max-width: 420px) { .not-found-actions { align-items: stretch; flex-direction: column; } .not-found-actions .button { width: 100%; } }
+</style>

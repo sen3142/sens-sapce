@@ -1,10 +1,91 @@
-<html lang="en">
-<head>
-  <title>Projects | Sen's Space</title>
-</head>
-<body>
-  <a href="/">Home</a>
-  <h1>Projects</h1>
-  <p>My engineering and programming projects.</p>
-</body>
-</html>
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { isVisiblePost, postHref, tagHref } from "../../lib/content";
+
+const projects = (await getCollection("posts", ({ data }) =>
+  isVisiblePost(data) && data.category === "Projects"
+)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout
+  title="Projects"
+  description="Open-source projects, with notes on how they were built and what was learned."
+  activeNav="projects"
+>
+  <header class="page-heading">
+    <p class="eyebrow">OPEN SOURCE &amp; BUILDS</p>
+    <h1>Projects</h1>
+    <p>Things I make and choose to share, with the process, trade-offs, and lessons behind them.</p>
+  </header>
+
+  {projects.length > 0 ? (
+    <div class="project-grid">
+      {projects.map((project) => (
+        <article class="project-card">
+          <div class="project-topline">
+            <time datetime={project.data.pubDate.toISOString()}>{dateFormatter.format(project.data.pubDate)}</time>
+            {project.data.status && <span class="status-pill">{project.data.status}</span>}
+          </div>
+          <h2><a href={postHref(project.data.category, project.id)}>{project.data.title}</a></h2>
+          <p>{project.data.description}</p>
+          {project.data.techStack.length > 0 && (
+            <ul class="tag-list" aria-label="Built with">
+              {project.data.techStack.map((item) => <li><span class="tag">{item}</span></li>)}
+            </ul>
+          )}
+          {project.data.tags.length > 0 && (
+            <ul class="tag-list project-tags" aria-label="Topics">
+              {project.data.tags.map((tag) => <li><a class="tag" href={tagHref(tag)}>{tag}</a></li>)}
+            </ul>
+          )}
+          <div class="project-actions">
+            <a class="text-link" href={postHref(project.data.category, project.id)}>Project notes <span aria-hidden="true">→</span></a>
+            {project.data.repositoryUrl && (
+              <a class="text-link" href={project.data.repositoryUrl} target="_blank" rel="noreferrer">Source code <span aria-hidden="true">↗</span></a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <section class="project-empty">
+      <div class="project-index" aria-hidden="true">01—</div>
+      <div>
+        <p class="eyebrow">READY WHEN IT IS</p>
+        <h2>Good projects take the time they take.</h2>
+        <p>
+          This page is for things I have built and am ready to share. Each project can include its source repository,
+          license, tools, and the decisions behind the work.
+        </p>
+        <a class="text-link" href="/notes/">Read the working notes <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .project-card, .project-empty { padding: clamp(1.4rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 0.65rem; background: rgba(255, 254, 250, 0.72); }
+  .project-card { display: flex; min-height: 17rem; flex-direction: column; }
+  .project-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--muted); font-size: 0.7rem; }
+  .status-pill { padding: 0.2rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.62rem; }
+  .project-card h2, .project-empty h2 { margin: 1.35rem 0 0.45rem; font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; }
+  .project-card h2 a { text-decoration: none; }
+  .project-card h2 a:hover { color: var(--accent); }
+  .project-card > p, .project-empty > div > p:not(.eyebrow) { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+  .project-card .tag-list { margin-top: 1rem; }
+  .project-card .project-tags { margin-top: 0.5rem; }
+  .project-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.7rem; margin-top: auto; padding-top: 1.4rem; }
+  .project-empty { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.2rem; background: linear-gradient(135deg, rgba(239, 228, 216, 0.5), transparent 60%), rgba(255, 254, 250, 0.72); }
+  .project-index { color: #8b735c; font-family: var(--font-display); font-size: 1.15rem; }
+  .project-empty .eyebrow { margin-bottom: 0.4rem; }
+  .project-empty > div > p:not(.eyebrow) { max-width: 620px; margin: 0.6rem 0 1.2rem; }
+  @media (max-width: 620px) { .project-grid { grid-template-columns: 1fr; } .project-empty { grid-template-columns: 1fr; gap: 0.7rem; } }
+</style>

@@ -1,10 +1,87 @@
-<html lang="en">
-<head>
-  <title>Notes | Sen's Space</title>
-</head>
-<body>
-  <a href="/">Home</a>
-  <h1>Notes</h1>
-  <p>My learning notes and knowledge collection.</p>
-</body>
-</html>
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { isVisiblePost, postHref, tagHref } from "../../lib/content";
+
+const notes = (await getCollection("posts", ({ data }) =>
+  isVisiblePost(data) && data.category === "Notes"
+)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout
+  title="Notes"
+  description="Short notes, observations, and ideas worth keeping close."
+  activeNav="notes"
+>
+  <header class="page-heading">
+    <p class="eyebrow">WORKING NOTES &amp; IDEAS</p>
+    <h1>Notes</h1>
+    <p>Small things worth writing down: useful references, open questions, and ideas still in progress.</p>
+  </header>
+
+  {notes.length > 0 ? (
+    <div class="note-list">
+      {notes.map((note) => (
+        <article class="note-row">
+          <div class="note-copy">
+            <div class="note-meta">
+              <time datetime={note.data.pubDate.toISOString()}>
+                {dateFormatter.format(note.data.pubDate)}
+              </time>
+              {note.data.tags.length > 0 && <span>{note.data.tags.slice(0, 3).join(" · ")}</span>}
+            </div>
+            <h2><a href={postHref(note.data.category, note.id)}>{note.data.title}</a></h2>
+            <p>{note.data.description}</p>
+            {note.data.tags.length > 0 && (
+              <ul class="tag-list" aria-label="Topics">
+                {note.data.tags.map((tag) => (
+                  <li><a class="tag" href={tagHref(tag)}>{tag}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <a href={postHref(note.data.category, note.id)} aria-label={"Read " + note.data.title}>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <section class="empty-state">
+      <span class="empty-mark" aria-hidden="true">N.</span>
+      <div>
+        <p class="eyebrow">A SPACE FOR FRAGMENTS</p>
+        <h2>Start with a thought worth keeping.</h2>
+        <p>Short notes and unfinished ideas belong here. They do not need to become polished essays before they are useful.</p>
+        <a class="text-link" href="/articles/">Read the longer articles <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .note-list { border-top: 1px solid var(--line); }
+  .note-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.55rem 0; border-bottom: 1px solid var(--line); }
+  .note-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 0.85rem; color: var(--muted); font-size: 0.7rem; }
+  .note-meta span { color: var(--accent); }
+  .note-row h2 { margin: 0.4rem 0; font-family: var(--font-display); font-size: 1.55rem; font-weight: 550; letter-spacing: -0.03em; }
+  .note-row h2 a { text-decoration: none; }
+  .note-row h2 a:hover { color: var(--accent); }
+  .note-row p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
+  .note-copy .tag-list { margin-top: 0.7rem; }
+  .note-row > a { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); text-decoration: none; }
+  .empty-state { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1.3rem; padding: clamp(1.4rem, 5vw, 2.5rem); border: 1px solid var(--line); border-radius: 0.65rem; background: rgba(255, 254, 250, 0.62); }
+  .empty-mark { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-size: 1.25rem; }
+  .empty-state .eyebrow { margin-bottom: 0.4rem; }
+  .empty-state h2 { margin: 0; font-family: var(--font-display); font-size: 1.8rem; font-weight: 500; }
+  .empty-state div > p:not(.eyebrow) { max-width: 560px; margin: 0.65rem 0 1.2rem; color: var(--muted); line-height: 1.75; }
+  .empty-state .text-link { margin-top: 0.2rem; }
+  @media (max-width: 480px) { .empty-state { grid-template-columns: 1fr; } .note-row { align-items: flex-start; } }
+</style>

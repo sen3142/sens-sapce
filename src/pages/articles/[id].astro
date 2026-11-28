@@ -1,68 +1,19 @@
-
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from "astro:content";
+import PostPage from "../../components/PostPage.astro";
+import { isVisiblePost } from "../../lib/content";
 
 export async function getStaticPaths() {
-  const articles = await getCollection('posts', ({ data }) =>
-    data.category === 'Articles'
+  const articles = await getCollection("posts", ({ data }) =>
+    isVisiblePost(data) && data.category === "Articles"
   );
-
-  return articles.map((article) => ({
-    params: { id: article.id },
-    props: { article },
+  return articles.map((post) => ({
+    params: { id: post.id },
+    props: { post },
   }));
 }
 
-const { article } = Astro.props;
-const { Content } = await render(article);
+const { post } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <title>{article.data.title} | Sen's Space</title>
-    <meta name="description" content={article.data.description} />
-  </head>
-  <body>
-    <main>
-      <a href="/articles/">Back to Articles</a>
-
-      <header>
-        <p>{article.data.category} | {article.data.pubDate.toDateString()}</p>
-        <h1>{article.data.title}</h1>
-        <p>{article.data.description}</p>
-      </header>
-
-      <article class="content">
-        <Content />
-      </article>
-    </main>
-  </body>
-</html>
-
-<style>
-  body {
-    background: #f8f8f6;
-    color: #263442;
-    font-family: Arial, sans-serif;
-    padding: 50px 24px;
-    line-height: 1.8;
-  }
-  main {
-    max-width: 800px;
-    margin: auto;
-  }
-  header {
-    margin: 50px 0;
-  }
-  h1 {
-    font-size: 42px;
-    line-height: 1.2;
-  }
-  .content {
-    border-top: 1px solid #ddd;
-    padding-top: 30px;
-  }
-  a {
-    color: #8b6946;
-  }
-</style>
+<PostPage post={post} activeNav="articles" />

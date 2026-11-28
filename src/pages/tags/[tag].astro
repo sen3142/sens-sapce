@@ -1,0 +1,68 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { isVisiblePost, postHref, tagSlug } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => isVisiblePost(data));
+  const groups = new Map();
+
+  for (const post of posts) {
+    for (const label of post.data.tags) {
+      const slug = tagSlug(label);
+      if (!slug) continue;
+      if (!groups.has(slug)) groups.set(slug, { label, posts: [] });
+      groups.get(slug).posts.push(post);
+    }
+  }
+
+  return [...groups.entries()].map(([tag, group]) => ({
+    params: { tag },
+    props: {
+      label: group.label,
+      posts: group.posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { label, posts } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout title={"Tag: " + label} description={"Notes and writing tagged " + label + "."}>
+  <header class="page-heading">
+    <p class="eyebrow">TOPIC INDEX</p>
+    <h1>{label}</h1>
+    <p>Notes, articles, and projects filed under this topic.</p>
+  </header>
+
+  <div class="tag-results">
+    {posts.map((post) => (
+      <article class="tag-result">
+        <div class="tag-result-meta">
+          <span>{post.data.category}</span>
+          <time datetime={post.data.pubDate.toISOString()}>{dateFormatter.format(post.data.pubDate)}</time>
+        </div>
+        <h2><a href={postHref(post.data.category, post.id)}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+      </article>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .page-heading { margin-bottom: 3rem; }
+  .tag-results { border-top: 1px solid var(--line); }
+  .tag-result { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .tag-result-meta { display: flex; gap: 0.8rem; color: var(--muted); font-size: 0.7rem; }
+  .tag-result-meta span { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag-result h2 { margin: 0.45rem 0; font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 500; letter-spacing: -0.035em; }
+  .tag-result h2 a { text-decoration: none; }
+  .tag-result h2 a:hover { color: var(--accent); }
+  .tag-result p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+</style>

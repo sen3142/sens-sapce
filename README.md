@@ -1,46 +1,44 @@
-# Astro Starter Kit: Basics
+# Sen's Space
 
-```sh
-npm create astro@latest -- --template basics
-```
+A personal notebook built with Astro for short notes, ideas in progress, longer articles, and open-source project write-ups.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Run locally
 
-## 🚀 Project Structure
+Use Node.js 22.23.4 or newer.
 
-Inside of your Astro project, you'll see the following folders and files:
+    npm install
+    npm run dev
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+The development site runs at http://localhost:4321.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Useful commands
 
-## 🧞 Commands
+| Command | Purpose |
+| --- | --- |
+| npm run dev | Start the local development server |
+| npm run build | Generate the static site in dist/ |
+| npm run preview | Preview the production build locally |
 
-All commands are run from the root of the project, from a terminal:
+## Add content
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Create a Markdown file in src/content/posts/. Every entry needs a title, short description, publication date, and category.
 
-## 👀 Want to learn more?
+    ---
+    title: "A useful title"
+    description: "A short summary for the list and page metadata."
+    pubDate: 2026-11-28
+    category: "Notes"
+    tags: ["Astro", "Ideas"]
+    ---
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Use one of these categories:
+
+- Notes for short references, observations, and working ideas.
+- Articles for longer explanations and essays.
+- Projects for builds that are ready to share.
+
+Entries are listed by publication date. Set draft: true to keep an entry out of the site. Change it to false or remove it when the entry is ready to publish.
+
+Project entries can also include repositoryUrl, demoUrl, techStack, status, and license fields. Add links only when those destinations are ready to share.
+
+Mathematics uses remark-math and rehype-katex. The shared article layout loads KaTeX's stylesheet and supports responsive equations. Markdown stays UTF-8, and the shared page layout declares UTF-8 for every route.

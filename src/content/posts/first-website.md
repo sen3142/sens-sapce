@@ -1,47 +1,42 @@
-
 ---
 title: "Building My First Personal Website"
-description: "My journey of creating a personal website with Astro."
+description: "My process of building a personal notebook with Astro, Markdown, and KaTeX."
 pubDate: 2026-11-27
 category: "Articles"
+tags: ["Astro", "Personal website", "Learning"]
 ---
 
 # Building My First Personal Website
 
-Today, I started building my own personal website.
+I started building this site as a place to keep what I learn and what I create.
 
-My goal is to create a place where I can share my knowledge,
-projects, ideas, and thoughts.
+I want it to hold short notes, longer articles, ideas worth following, and projects I am ready to share.
 
 ## Why I Started
 
-I want to document what I learn and what I create.
+I want to document what I learn and what I make.
 
-Some of my interests include:
+Some of the subjects I return to include:
 
-- Mechanical Engineering
+- Mechanical engineering
 - Mathematics
-- Robotics and Drones
-- Programming and Technology
+- Robotics and drones
+- Programming and technology
 
-## My First Project Image
+## A Project in Progress
 
-Here is an image from my engineering projects.
+Here is an image from one of my engineering projects.
 
-![My Drone Project](/images/drone-project.jpg)
+![My drone project](/images/drone-project.jpg)
 
-## My Technology Stack
+## Building the Site
 
-For this website, I chose:
+The site is built with Astro and Markdown. KaTeX handles mathematical notation, and code blocks are highlighted during the build.
 
-- **Astro** — A modern web framework.
-- **Markdown** — Writing and organizing content.
-- **GitHub** — Version control and content storage.
-- **Cloudflare Pages** — Website hosting.
+I am working on the site locally first. When it is ready, I plan to publish the source on GitHub.
 
 ## What's Next?
 
-I will gradually improve this website and publish
-more notes, articles, and engineering projects.
+I will keep adding notes, essays, and project write-ups as they take shape.
 
-This is just the beginning.
+This is a place for work in progress as well as finished ideas.

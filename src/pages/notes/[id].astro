@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import PostPage from "../../components/PostPage.astro";
+import { isVisiblePost } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("posts", ({ data }) =>
+    isVisiblePost(data) && data.category === "Notes"
+  );
+  return notes.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<PostPage post={post} activeNav="notes" />
