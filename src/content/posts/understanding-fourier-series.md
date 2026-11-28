@@ -1,5 +1,5 @@
 ---
-title: "Understanding Fourier Series"
+title: "再努热对傅里叶级数的理解"
 description: "A short summary shown on the article list."
 pubDate: 2026-11-28
 category: "Notes"
